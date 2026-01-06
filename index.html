@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Creative Studio Front End Main</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATIVE STUDIO | Official Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="home-view">
+        <header class="studio-header">
+            <h1 class="brand-logo">CREATIVE STUDIO</h1>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="openLogin()">LOGIN</button>
+                <button class="nav-btn gold-btn" onclick="logoutAndClear()">LOGOUT</button>
+                <button class="nav-btn gold-btn" onclick="openPortal()">START A PROJECT</button>
+            </div>
+        </header>
+        <section class="hero-container">
+            <div class="hero-text">
+                <p class="tagline">PREMIUM VISUAL SOLUTIONS</p>
+                <h2>Elevate Your Brand Identity</h2>
+                <button class="cta-main" onclick="openPortal()">REQUEST A QUOTE</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="dashboard-view" style="display: none;">
+        <header class="studio-header">
+            <h1 class="brand-logo">DASHBOARD</h1>
+            <button class="nav-btn gold-btn" onclick="location.reload()">LOGOUT</button>
+        </header>
+        <div class="container" style="padding: 40px 5%;">
+            <h3>Welcome back! Your Project History:</h3>
+            <div id="project-list" class="service-selector">
+                </div>
+            <button class="action-btn" onclick="openPortal()" style="width: auto; padding: 15px 30px; margin-top:20px;">+ CREATE NEW PROJECT</button>
+        </div>
+    </div>
+
+    <div id="login-modal" class="portal-overlay" style="display: none;">
+        <div class="portal-card" style="max-width: 400px;">
+            <span class="exit-portal" onclick="closeLogin()">&times;</span>
+            <h3 style="color: var(--gold); text-align: center;">CLIENT LOGIN</h3>
+            <input type="email" id="login-email" placeholder="Enter your Email">
+            <button class="action-btn" onclick="handleLogin()">ACCESS DASHBOARD</button>
+        </div>
+    </div>
+
+    <div id="request-modal" class="portal-overlay" style="display: none;">
+        <div class="portal-card">
+            <span class="exit-portal" onclick="closePortal()">&times;</span>
+            <div class="stepper-bar">
+                <div class="step-node active" id="s1">1. INFO</div>
+                <div class="step-node" id="s2">2. SERVICE</div>
+                <div class="step-node" id="s3">3. BRIEF</div>
+                <div class="step-node" id="s4">4. PACKAGE</div>
+            </div>
+
+            <form id="projectForm">
+                <section class="portal-step active" id="page-1">
+                    <h3>Step 1: Basic Information</h3>
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <input type="text" id="phone" placeholder="Phone / WhatsApp">
+                    <select id="contactMethod">
+                        <option value="">Preferred Contact Method</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Call">Call</option>
+                        <option value="Email">Email</option>
+                    </select>
+                    <input type="text" id="location" placeholder="City / Country">
+                    <select id="clientType" onchange="toggleCompanyField()">
+                        <option value="Individual">Individual</option>
+                        <option value="Company">Company</option>
+                    </select>
+                    <input type="text" id="companyName" placeholder="Company Name" style="display:none;">
+                    <button type="button" class="action-btn" onclick="goToStep(2)">CONTINUE</button>
+                </section>
+
+                <section class="portal-step" id="page-2">
+                    <h3>Step 2: What do you need?</h3>
+                    <div class="service-selector">
+                        <div class="option-card" onclick="startBrief('Photography')">📷 Photography</div>
+                        <div class="option-card" onclick="startBrief('Videography')">🎥 Videography</div>
+                        <div class="option-card" onclick="startBrief('Design')">🎨 Poster / Flyer</div>
+                        <div class="option-card" onclick="startBrief('Web')">💻 Website Design</div>
+                    </div>
+                </section>
+
+                <section class="portal-step" id="page-3">
+                    <div id="dynamic-brief-area"></div>
+                    <button type="button" class="action-btn" onclick="goToStep(4)">CONTINUE TO PACKAGE</button>
+                </section>
+
+                <section class="portal-step" id="page-4">
+                    <h3>Step 4: Package & Finalize</h3>
+                    <div class="service-selector" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="option-card" onclick="setPkg('BASIC')">BASIC</div>
+                        <div class="option-card" onclick="setPkg('STANDARD')">STANDARD</div>
+                        <div class="option-card" onclick="setPkg('PREMIUM')">PREMIUM</div>
+                    </div>
+                    <input type="text" id="creatorID" placeholder="Creator System ID" required>
+                    <input type="text" id="budget" placeholder="Budget Range">
+                    <textarea id="extra" placeholder="Additional instructions..."></textarea>
+                    <button type="button" class="action-btn" id="submitBtn">SUBMIT PROJECT</button>
+                </section>
+
+                <section class="portal-step" id="page-success">
+                    <div style="text-align: center; padding: 40px;">
+                        <h2 style="color: var(--gold);">SUBMITTED!</h2>
+                        <p>Project sent to Creator.</p>
+                        <button type="button" class="action-btn" onclick="resetAndStartNew()">SUBMIT ANOTHER PROJECT</button>
+                    </div>
+                </section>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+    <script type="module" src="./script.js"></script>
+
+  </body>
+  
+</html>
